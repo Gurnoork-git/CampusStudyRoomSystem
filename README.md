@@ -1,76 +1,78 @@
 # COMP 371 – Campus Study Room Reservation System
 
-**Team Members:** Harshun Bhardwaj and Gurnoor Kaur  
 **Course:** COMP 371  
-**Project:** Campus Study Room Reservation System
+**Project:** Campus Study Room Reservation System  
+**Team Members:** Harshun Bhardwaj and Gurnoor Kaur  
+**Technologies:** Java 21, Maven, MongoDB Atlas, JUnit 5
 
 ## 1. Project Overview
 
-The Campus Study Room Reservation System is a Java-based console application that allows students to search for available study rooms, create reservations, cancel bookings, and view reservation history.
+The Campus Study Room Reservation System is a Java-based console application designed to manage campus study room bookings.
 
-The system also provides administrator functionality for managing study rooms and scheduling maintenance periods.
+Students can search for available rooms, make reservations, cancel bookings, and view reservation history. Administrators can manage study rooms and schedule maintenance periods.
 
-The application uses Java 21, Apache Maven, MongoDB Atlas, and JUnit 5. Its object-oriented design incorporates the Repository, Strategy, and State design patterns.
+The application follows object-oriented design principles and implements the Repository, Strategy, and State design patterns.
 
 ## 2. System Features
 
 ### Student Features
-- Search for available study rooms.
-- Create room reservations.
+
+- Search for available study rooms based on capacity and time.
+- Create study room reservations.
 - Prevent overlapping reservations.
 - Cancel existing reservations.
-- View reservation history.
+- View current and previous reservations.
+- Rebook rooms after cancellation when available.
 
 ### Administrator Features
+
 - Add new study rooms.
-- View existing study rooms.
+- View existing rooms.
 - Update room information.
 - Schedule room maintenance periods.
-- Prevent reservations during scheduled maintenance.
+- Prevent maintenance scheduling conflicts with confirmed reservations.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Java 21 | Application implementation |
-| Apache Maven | Project build and dependency management |
+| Java 21 | Application development |
+| Apache Maven | Build and dependency management |
 | MongoDB Atlas | Database persistence |
 | JUnit 5 | Automated unit testing |
 | GitHub | Version control and team collaboration |
-| UML | System modelling and design documentation |
+| UML | Object-oriented analysis and design |
 
-## 4. System Requirements
+## 4. Requirements
 
-Before running the application, ensure the following are available:
+To run the application, the following are required:
 
 - Java Development Kit (JDK) 21
 - Apache Maven 3.9 or later
-- MongoDB Atlas access
+- MongoDB Atlas database access
 - Internet connection for MongoDB Atlas
-- PowerShell or another compatible terminal
+- PowerShell or a compatible terminal
 
 ## 5. Running the Application
 
 ### Step 1: Open the Project Directory
 
-Extract the submitted ZIP file.
+Clone or download the repository.
 
-Open a PowerShell terminal in the extracted project root directory containing `pom.xml` and `src/`.
+Open a terminal in the project root directory containing `pom.xml` and `src/`.
 
 ### Step 2: Configure MongoDB Atlas
 
-Set the MongoDB connection URI as an environment variable.
+Set the MongoDB connection string using the `MONGODB_URI` environment variable.
 
 In PowerShell:
 
 ```powershell
-$secureUri = Read-Host "Paste MongoDB URI" -AsSecureString
+$secureUri = Read-Host "Paste MongoDB Atlas URI" -AsSecureString
 $env:MONGODB_URI = [System.Net.NetworkCredential]::new("", $secureUri).Password.Trim()
 ```
 
-Use a valid MongoDB Atlas connection URI with appropriate database and network permissions.
-
-Do not store database passwords directly in the source code.
+Use a valid MongoDB Atlas URI and ensure the database user has the required permissions.
 
 **Database:** `campus_room_reservation`
 
@@ -79,84 +81,113 @@ Do not store database passwords directly in the source code.
 - `students`
 - `reservations`
 
-### Step 3: Build and Test
+Do not commit database credentials or complete connection strings containing passwords to GitHub.
 
-Run the following command:
+### Step 3: Build and Test
 
 ```powershell
 mvn clean test
 ```
 
-This command compiles the application and executes the JUnit test suite.
+This command compiles the Java application and executes the JUnit tests.
 
 ### Step 4: Launch the Application
-
-Run:
-
-```powershell
-mvn compile exec:java
-```
-
-If the Maven configuration does not specify the main class, use:
 
 ```powershell
 mvn compile exec:java "-Dexec.mainClass=com.campus.Main"
 ```
 
-The main class must match the package declaration in the project source.
-
-If Maven is not available through the system PATH, use the full path to the local `mvn.cmd` executable.
+The application connects to MongoDB Atlas and launches the console interface when valid database credentials and network access are available.
 
 ## 6. Project Structure
 
 ```text
-COMP371_Project/
+CampusStudyRoomSystem/
 ├── README.md
-├── documentation.pdf
-├── contribution-declaration.pdf
-├── COMP371_Final_Project_Report.docx
+├── PROJECT_UPDATES_AND_CONTRIBUTIONS.md
 ├── pom.xml
 ├── .gitignore
-├── src/
-│   ├── main/
-│   │   └── java/
-│   └── test/
-│       └── java/
-└── supporting_materials/
-    ├── COMP371_Presentation_Slides.pptx
-    ├── UML_Diagrams/
-    │   ├── 00_Conceptual_Domain_Model.png
-    │   ├── 01_Architecture_Package_Diagram.png
-    │   ├── 02_Design_Class_Diagram.png
-    │   ├── 03_Make_Reservation_Sequence.png
-    │   ├── 04_Cancel_Reservation_Sequence.png
-    │   ├── 05_Reservation_Activity.png
-    │   ├── 06_Reservation_State.png
-    │   └── UML_Diagrams_Readable.pdf
-    └── Verification_Evidence/
-        ├── EVIDENCE_INDEX.md
-        └── 24 numbered screenshots
+└── src/
+    ├── main/
+    │   └── java/
+    │       └── com/
+    │           └── campus/
+    │               ├── Main.java
+    │               ├── domain/
+    │               ├── pattern/
+    │               ├── persistence/
+    │               │   └── mongodb/
+    │               ├── presentation/
+    │               ├── repository/
+    │               └── service/
+    └── test/
+        └── java/
+            └── com/
+                └── campus/
+                    └── service/
+                        └── ReservationWorkflowTest.java
 ```
+
+The final submission ZIP additionally contains the project report, contribution declarations, UML diagrams, presentation slides, and verification evidence.
 
 ## 7. Application Architecture
 
-The project follows an object-oriented architecture with the following components:
+The application is organized into the following components:
 
-- **Domain:** Student, StudyRoom, Reservation, CampusAdministrator, UnavailabilityPeriod, and ReservationStatus.
-- **Repository:** Repository interfaces and in-memory implementations.
-- **Persistence:** MongoDB implementations responsible for storing and retrieving application data.
-- **Service:** Reservation and room-management business logic.
+- **Domain:** Core business entities, including Student, StudyRoom, Reservation, CampusAdministrator, and UnavailabilityPeriod.
+- **Repository:** Interfaces and in-memory implementations for accessing domain data.
+- **Persistence:** MongoDB repository implementations.
+- **Service:** Business logic for reservations and room management.
 - **Pattern:** Strategy and State design pattern implementations.
 - **Presentation:** Console-based user interface.
-- **Testing:** JUnit 5 tests for application business rules.
+- **Testing:** JUnit 5 tests covering reservation workflows and business rules.
 
-## 8. UML Documentation
+## 8. Design Patterns
 
-The final UML diagrams are located in:
+### Repository Pattern
 
-`supporting_materials/UML_Diagrams/`
+Separates business logic from data storage and allows the application to use repository interfaces with different implementations.
 
-Seven UML diagrams are provided:
+### Strategy Pattern
+
+Supports interchangeable booking-validation strategies, including standard booking and limited-duration validation.
+
+### State Pattern
+
+Manages reservation lifecycle transitions, including confirmed and cancelled reservations.
+
+## 9. Testing and Verification
+
+The project was tested using Java 21 and Apache Maven on the team's Windows development environment.
+
+The recorded Maven test execution produced:
+
+- **Tests run:** 9
+- **Failures:** 0
+- **Errors:** 0
+- **Skipped:** 0
+- **Build result:** BUILD SUCCESS
+
+Additional testing sessions demonstrated:
+
+- Room availability searches.
+- Successful reservation creation.
+- Rejection of overlapping reservations.
+- Reservation cancellation and history retrieval.
+- Administrator room-management functionality.
+- Maintenance conflict handling.
+- MongoDB Atlas connectivity.
+- Database persistence across application restarts.
+
+The final submission includes 24 numbered verification screenshots under:
+
+`supporting_materials/Verification_Evidence/`
+
+These screenshots document previous testing sessions and supplement the runnable source code.
+
+## 10. UML and Project Documentation
+
+The final submission includes seven UML diagrams:
 
 1. Conceptual Domain Model
 2. Architecture and Package Diagram
@@ -166,96 +197,65 @@ Seven UML diagrams are provided:
 6. Reservation Activity Diagram
 7. Reservation State Diagram
 
-A consolidated PDF, `UML_Diagrams_Readable.pdf`, is included in the same directory for convenient viewing.
+These diagrams are available in the submitted ZIP under:
 
-The diagrams illustrate the system's domain relationships, architectural boundaries, object interactions, reservation workflows, and state transitions.
+`supporting_materials/UML_Diagrams/`
 
-## 9. Testing and Verification
-
-The project was tested using Java 21 and Apache Maven on the team's Windows development environment.
-
-Previous verification runs demonstrated:
-
-- Successful Maven compilation and build.
-- Nine passing JUnit tests.
-- Successful MongoDB Atlas connection.
-- Room availability searches.
-- Successful reservations and overlapping-booking rejection.
-- Reservation cancellation and history retrieval.
-- Administrator room-management functionality.
-- Maintenance conflict handling.
-- Database persistence across application restarts.
-
-These results are supported by screenshots from the development and testing sessions. They should be reproduced in the evaluator's environment using appropriate MongoDB Atlas access.
-
-### Verification Evidence
-
-The `supporting_materials/Verification_Evidence/` folder contains **24 numbered screenshots**.
-
-Evidence categories include:
-
-| Screenshot numbers | Verification area |
-|---|---|
-| 01–03, 24 | Maven compilation and builds |
-| 04–11 | Student reservation workflows |
-| 12–16 | Administrator and maintenance functionality |
-| 17–19, 21–23 | MongoDB Atlas integration and persistence |
-| 20, 24 | JUnit testing |
-
-The complete screenshot catalogue is available in:
-
-`supporting_materials/Verification_Evidence/EVIDENCE_INDEX.md`
-
-Screenshots provide supporting evidence and do not replace executing the application and its tests.
-
-## 10. Project Documentation
-
-The project includes:
-
-- **`documentation.pdf`:** Final project documentation, including requirements, UML diagrams, architecture, implementation decisions, testing, and design-to-code traceability.
-- **`COMP371_Final_Project_Report.docx`:** Editable Word version of the report.
-- **`contribution-declaration.pdf`:** Combined document containing both team members' individual contribution declarations.
-- **`supporting_materials/`:** Presentation slides, final UML diagrams, and verification screenshots.
+The complete project report is provided as `documentation.pdf`.
 
 ## 11. Team Contributions
 
 ### Harshun Bhardwaj
 
-- Implemented the Java application and business logic.
-- Developed reservation and room-management services.
+- Developed the Java application, including the domain classes and console interface.
+- Implemented reservation and room-management services.
+- Implemented Repository, Strategy, and State design patterns.
 - Integrated MongoDB Atlas persistence.
-- Implemented and executed JUnit tests.
-- Completed the final project report and documentation.
-- Reviewed and refined UML diagrams.
-- Finalized the presentation slides.
+- Developed and executed JUnit tests.
+- Completed the final report and technical documentation.
+- Reviewed and refined the UML diagrams.
+- Finalized the project presentation slides.
+- Organized verification evidence and final submission materials.
+- Updated the GitHub README and project documentation.
 
 ### Gurnoor Kaur
 
 - Created the initial UML diagrams.
 - Set up and organized the GitHub repository.
-- Supported project version control and collaboration.
+- Uploaded the initial project files.
 - Started the presentation slides.
 
-The individual contributions are documented in `contribution-declaration.pdf`.
+### GitHub Contribution Clarification
+
+The initial repository commit was made using Gurnoor Kaur's GitHub account because she managed the repository setup and initial file upload.
+
+The Java application and its implementation were developed by Harshun Bhardwaj.
+
+GitHub commit authorship reflects repository activity and does not necessarily indicate who originally developed each source file.
+
+Both students' responsibilities are documented in the combined `contribution-declaration.pdf` included in the final submission.
+
+Additional details are available in `PROJECT_UPDATES_AND_CONTRIBUTIONS.md`.
 
 ## 12. GitHub Repository
 
-Project repository:
+**Repository:** [Campus Study Room Reservation System](https://github.com/Gurnoork-git/CampusStudyRoomSystem)
 
-https://github.com/GurnoorK-git/CampusStudyRoomSystem
+**Repository URL:**  
+https://github.com/Gurnoork-git/CampusStudyRoomSystem
 
-The repository provides project version-control history and collaboration records.
+**Branch:** `main`
 
 ## 13. Security and Limitations
 
-- MongoDB credentials are configured using the `MONGODB_URI` environment variable.
-- Database passwords and complete connection URIs should not be committed to GitHub.
-- The application uses predefined student identifiers and a demonstration administrator mode.
-- The console application does not implement production university single sign-on or enterprise-grade authentication.
-- MongoDB Atlas access must be configured separately for each environment.
+- MongoDB credentials are configured through the `MONGODB_URI` environment variable.
+- Passwords and complete connection strings containing credentials must not be committed to the repository.
+- The application uses predefined student identifiers for demonstration purposes.
+- Administrator access is demonstration-based and does not provide production-grade authentication.
+- MongoDB Atlas access must be configured separately in each execution environment.
 
 ## 14. Conclusion
 
-The Campus Study Room Reservation System demonstrates object-oriented analysis, UML modelling, design pattern implementation, Java application development, MongoDB persistence, and automated testing.
+The Campus Study Room Reservation System demonstrates object-oriented analysis and design, Java application development, UML modelling, design pattern implementation, MongoDB database integration, and automated testing.
 
-The submitted source code, documentation, UML diagrams, and verification evidence collectively demonstrate the implemented system and its core functionality.
+The project source code, final report, UML diagrams, contribution declarations, and verification screenshots provide supporting documentation for the implemented system.
